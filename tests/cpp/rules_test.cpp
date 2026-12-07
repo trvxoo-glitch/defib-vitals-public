@@ -434,6 +434,12 @@ static void LoadOrderTests()
 	const std::vector<bool> master{ true, false, true, true, false };
 	CHECK(ActualLoadOrder(1, master) == (std::vector<std::size_t>{ 0, 2, 3, 1, 4 }));
 	CHECK(ActualLoadOrder(0, { false, true }) == (std::vector<std::size_t>{ 1, 0 }));
+	// inactive master advice: Creation Club files get the Fallout4.ccc instruction, other mods do not
+	CHECK(LooksLikeCreationClubFile("ccOTMFO4001-Remnants.esl") && LooksLikeCreationClubFile("CCBGSFO4001-PipBoy(Black).ESL"));
+	CHECK(!LooksLikeCreationClubFile("ccMod.esp") && !LooksLikeCreationClubFile("Base.esm") && !LooksLikeCreationClubFile("ccBGSFO4001.dll"));
+	CHECK(InactiveMasterAdvice("ccOTMFO4001-Remnants.esl", "b21_gaussminigun.esp").find("add the line ccOTMFO4001-Remnants.esl on its own line") != std::string::npos);
+	CHECK(InactiveMasterAdvice("Base.esm", "Patch.esp").find("Fallout4.ccc") == std::string::npos);
+	CHECK(InactiveMasterAdvice("Base.esm", "Patch.esp").starts_with("Activate Base.esm, or deactivate Patch.esp. A plugin whose master is inactive"));
 	CHECK(ActualLoadOrder(3, { true, true }) == (std::vector<std::size_t>{ 0, 1 }));
 	CHECK(ActualLoadOrder(0, {}).empty());
 }

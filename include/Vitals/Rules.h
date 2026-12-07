@@ -453,6 +453,30 @@ namespace Vitals::Rules
 	}
 
 	// ---------------------------------------------------------------- load order
+	// "ccOTMFO4001-Remnants.esl": the Creation Club naming (cc + three letters + FO4 + number), a plugin file.
+	inline bool LooksLikeCreationClubFile(std::string_view a_name)
+	{
+		std::string low(a_name);
+		for (auto& c : low)
+			c = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
+		const bool plugin = low.ends_with(".esl") || low.ends_with(".esm") || low.ends_with(".esp");
+		return plugin && low.starts_with("cc") && low.find("fo4") != std::string::npos;
+	}
+
+	// What to tell the player when a plugin's master is in Data but not active. Creation Club files are switched on by the
+	// list in Fallout4.ccc (game folder), not by a mod manager: after a downgrade the free Next-Gen files are often missing
+	// from it, and Vortex has no switch for them.
+	inline std::string InactiveMasterAdvice(const std::string& a_master, const std::string& a_plugin)
+	{
+		std::string out;
+		if (LooksLikeCreationClubFile(a_master))
+			out = "Activate " + a_master + ", or deactivate " + a_plugin + ". " + a_master + " looks like Creation Club content: the game switches those on from the list in Fallout4.ccc in your Fallout 4 folder, and a mod manager has no switch for them. "
+			      "Back that file up, open it in Notepad and add the line " + a_master + " on its own line. If the game is a downgraded one, the free Creation Club files that came with the Next-Gen update are often missing from that list.";
+		else
+			out = "Activate " + a_master + ", or deactivate " + a_plugin + ".";
+		return out + " A plugin whose master is inactive typically crashes the game while it loads (one such crash was seen on 1.11.240 in Actor::InitItemImpl during new-game start).";
+	}
+
 	// The order the game really loads plugins in: the implicit files (Fallout4.esm, the DLCs, Fallout4.ccc) first, then
 	// every master-flagged plugin (ESM flag, .esm, .esl) in plugins.txt order, then every other plugin in plugins.txt
 	// order. An ESM-flagged .esp listed after normal .esp files still loads before them.

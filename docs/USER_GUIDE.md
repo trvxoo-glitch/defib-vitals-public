@@ -113,6 +113,11 @@ Without it they show an error box and stop.
 The game crashes (often in `Actor::InitItemImpl`) when a plugin's master is missing. Activate or install the
 master, or deactivate the plugin. Patches made for a mod you do not use are the usual cause.
 
+If the master is a Creation Club file (a name like `ccOTMFO4001-Remnants.esl`), your mod manager has no switch for it:
+the game turns those on from the list in `Fallout4.ccc` in your Fallout 4 folder. After a downgrade the free Creation Club
+files that came with the Next-Gen update are often missing from that list. Back the file up, open it in Notepad, add the
+file's name as a line of its own, save, and run the game again. Vitals does not change the file for you.
+
 ### "A.esp loads before its master B.esm"
 
 The game does not move a master forward, so this crashes the same way as an inactive master. Sort with LOOT or your
