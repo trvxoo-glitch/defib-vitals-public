@@ -1,6 +1,16 @@
 # Vitals changelog
 
-All releases are AI Assisted (see AI_DISCLOSURE.md). Dates are 2026. Newest first: 0.4.2, 0.4.1, 0.4.0, 0.3.2, 0.3.1, 0.3.0, 0.2.3, 0.2.2, 0.2.1, 0.2.0, 0.1.0.
+All releases are AI Assisted (see AI_DISCLOSURE.md). Dates are 2026. Newest first: 0.4.3, 0.4.2, 0.4.1, 0.4.0, 0.3.2, 0.3.1, 0.3.0, 0.2.3, 0.2.2, 0.2.1, 0.2.0, 0.1.0.
+
+## 0.4.3 (2026-12-07: Creation Club advice and wording)
+* **Changed:** when a plugin's master is installed but not active and the master is a Creation Club file
+  (`ccOTMFO4001-Remnants.esl`, for example), the advice now says that a mod manager has no switch for it and that the game
+  turns it on from the list in `Fallout4.ccc` in the Fallout 4 folder. After a downgrade, the free files that came with the
+  Next-Gen update are often missing from that list. Vitals does not edit the file.
+* **Changed:** the "seen on 1.11.240" sentence in that advice now says one such crash was seen there, so it no longer reads as
+  if it only applied to that game version.
+* **Changed:** the advice under a not-running DLL no longer repeats the name of the other mod that holds a working copy; the
+  details line above it already names it.
 
 ## 0.4.2 (2026-11-17: last-launch recap, changes since last launch, rule updates, report layout and fixes)
 * **Changed:** when another installed mod has a copy of a not-running DLL that F4SE would load, the report now calls it

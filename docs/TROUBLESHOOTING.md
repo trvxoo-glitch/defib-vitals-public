@@ -30,7 +30,7 @@
 | Address Library there but not usable | Download it again and replace the file: it is cut short, damaged, or an old file CommonLib refuses |
 | A.esp has the master (ESM) flag and loads before its master B.esp | Sorting cannot fix it. Deactivate A.esp or get a version that does not need B.esp |
 | `f4rd-runtime.bin` missing | Install Runtime Database (Nexus 108394) |
-| Master installed but not active | Usually a patch for a mod you disabled. Disable the patch |
+| Master installed but not active | Usually a patch for a mod you disabled. Disable the patch. If the master is a Creation Club file (`cc...esl`), add its name to `Fallout4.ccc` in the game folder (see the user guide) |
 | Old `MainMenu.swf` | Crash at the main menu on Anniversary. Disable the mod providing it; in Vortex make sure no other mod provides the same file |
 | Old `FontConfig.txt` | Boxes instead of text |
 | ENB and Community Shaders both installed | ENB effects may not apply. Use one |

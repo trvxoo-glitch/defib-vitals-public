@@ -511,16 +511,16 @@ namespace Vitals
 			}
 			if (!wouldRun.empty()) {
 				if (a_advice.empty())
-					a_advice = std::format("Another installed mod has a copy of this DLL that F4SE would load on your game: {}. Make that mod win the file conflict ({}).{}",
-						join(wouldRun), how,
+					a_advice = std::format("Another installed mod (named above) has a copy of this DLL that F4SE would load on your game. Make that mod win the file conflict ({}).{}",
+						how,
 						untested ? " Test it: a copy made for other game builds can crash the game while it starts. If that happens, switch back." : "");
 				out += std::format(" {}: {}.", count(wouldRun, "a copy F4SE would load"), join(wouldRun));
 			}
 			if (!mayRun.empty()) {
 				if (a_advice.empty())
-					a_advice = std::format("Another installed mod has a copy of this DLL that may run on your game (an Old-Gen plugin decides for itself when the game starts): {}. "
+					a_advice = std::format("Another installed mod (named above) has a copy of this DLL that may run on your game (an Old-Gen plugin decides for itself when the game starts). "
 					                       "Try making that mod win the file conflict ({}).",
-						join(mayRun), how);
+						how);
 				out += std::format(" {} that may run (it decides for itself at start-up): {}.", count(mayRun, "a copy"), join(mayRun));
 			}
 			if (!wouldNot.empty())
@@ -803,7 +803,7 @@ namespace Vitals
 						Add("problem", "load_order", name,
 							present ? std::format("{} needs the master {}, which is installed but NOT active.", name, m)
 									: std::format("{} needs the master {}, which is NOT installed.", name, m),
-							present ? std::format("Activate {}, or deactivate {}. A plugin whose master is inactive typically crashes the game while it loads (seen on 1.11.240 as a crash in Actor::InitItemImpl during new-game start).", m, name)
+							present ? Rules::InactiveMasterAdvice(m, name)
 									: std::format("Install the mod that provides {}, or deactivate {}. The game usually crashes at startup otherwise.", m, name));
 					} else if (it->second > p) {
 						// The game does not move a master forward. The plugin's records then point into a file that is not
